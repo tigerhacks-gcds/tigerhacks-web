@@ -101,7 +101,8 @@ function register_(d) {
     }
   }
 
-  var row = [new Date(), school, team, c1n, c1e, c1p, c2n, c2e, c2p, students.length];
+  var stamp = Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd h:mm a');
+  var row = [stamp, school, team, c1n, c1e, c1p, c2n, c2e, c2p, students.length];
   for (var j = 0; j < MAX_STUDENTS; j++) {
     var st = students[j] || {};
     row.push(st.name || '', st.grade || '', st.email || '', st.phone || '');
