@@ -4,14 +4,9 @@
 
   var doc = document.documentElement;
   var body = document.body;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-
-  /* ---------- Page loaded (hero intro) ---------- */
-  requestAnimationFrame(function () { body.classList.add("is-loaded"); });
 
   /* ---------- Header state ---------- */
   var header = $(".site-header");
@@ -40,181 +35,6 @@
     window.addEventListener("resize", function () { if (window.innerWidth >= 960) setMenu(false); });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = $$("[data-reveal]");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  /* ---------- Hero flashlight + case-card tilt ---------- */
-  var hero = $(".hero");
-  if (hero && finePointer && !reduceMotion) {
-    var card = $(".case-card", hero);
-    var raf = 0;
-    hero.addEventListener("pointermove", function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var r = hero.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        hero.style.setProperty("--mx", x + "px");
-        hero.style.setProperty("--my", y + "px");
-        if (card) {
-          var cr = card.getBoundingClientRect();
-          var dx = (e.clientX - (cr.left + cr.width / 2)) / r.width;
-          var dy = (e.clientY - (cr.top + cr.height / 2)) / r.height;
-          card.style.setProperty("--ry", (dx * 8).toFixed(2) + "deg");
-          card.style.setProperty("--rx", (-dy * 8).toFixed(2) + "deg");
-        }
-      });
-    });
-    hero.addEventListener("pointerleave", function () {
-      if (card) { card.style.setProperty("--ry", "0deg"); card.style.setProperty("--rx", "0deg"); }
-    });
-  }
-
-  /* ---------- Card spotlight ---------- */
-  if (finePointer) {
-    $$(".card").forEach(function (c) {
-      c.addEventListener("pointermove", function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty("--cx", (e.clientX - r.left) + "px");
-        c.style.setProperty("--cy", (e.clientY - r.top) + "px");
-      });
-    });
-  }
-
-  /* ---------- Terminal typing ---------- */
-  var term = $("[data-terminal]");
-  if (term) {
-    var lines;
-    try { lines = JSON.parse(term.getAttribute("data-terminal")); } catch (err) { lines = []; }
-    if (reduceMotion || !lines.length) {
-      // Static content already rendered in HTML.
-    } else {
-      var out = document.createElement("div");
-      var cursor = document.createElement("span");
-      cursor.className = "cursor";
-      cursor.setAttribute("aria-hidden", "true");
-      var staticCopy = term.innerHTML;
-      term.innerHTML = "";
-      term.appendChild(out);
-      term.appendChild(cursor);
-      var li = 0;
-      var typeLine = function () {
-        if (li >= lines.length) return;
-        var line = lines[li++];
-        var row = document.createElement("div");
-        if (line.cls) row.className = line.cls;
-        if (line.prompt) { var p = document.createElement("span"); p.className = "prompt"; p.textContent = "$ "; row.appendChild(p); }
-        var text = document.createTextNode("");
-        row.appendChild(text);
-        out.appendChild(row);
-        var i = 0;
-        var speed = line.prompt ? 34 : 10;
-        var tick = function () {
-          text.data = line.text.slice(0, ++i);
-          if (i < line.text.length) setTimeout(tick, speed + Math.random() * 30);
-          else setTimeout(typeLine, line.prompt ? 280 : 140);
-        };
-        tick();
-      };
-      setTimeout(typeLine, 900);
-      term.setAttribute("aria-label", term.getAttribute("aria-label") || staticCopy.replace(/<[^>]+>/g, " "));
-    }
-  }
-
-  /* ---------- Scramble text (eyebrows) ---------- */
-  var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>";
-  function scramble(el) {
-    var final = el.getAttribute("data-scramble") || el.textContent;
-    var frame = 0, total = 22;
-    var run = function () {
-      var progress = frame / total;
-      var outText = "";
-      for (var i = 0; i < final.length; i++) {
-        var ch = final[i];
-        if (ch === " " || i / final.length < progress) outText += ch;
-        else outText += glyphs[Math.floor(Math.random() * glyphs.length)];
-      }
-      el.textContent = outText;
-      if (++frame <= total) requestAnimationFrame(run);
-      else el.textContent = final;
-    };
-    run();
-  }
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { scramble(entry.target); so.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    $$("[data-scramble]").forEach(function (el) {
-      if (!el.getAttribute("data-scramble")) el.setAttribute("data-scramble", el.textContent);
-      so.observe(el);
-    });
-  }
-
-  /* ---------- Count-up numbers ---------- */
-  var counters = $$("[data-count]");
-  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        co.unobserve(el);
-        var target = parseInt(el.getAttribute("data-count"), 10);
-        var start = performance.now(), dur = 1400;
-        var step = function (now) {
-          var t = Math.min(1, (now - start) / dur);
-          var eased = 1 - Math.pow(1 - t, 4);
-          el.textContent = Math.round(target * eased);
-          if (t < 1) requestAnimationFrame(step);
-        };
-        el.textContent = "0";
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { co.observe(el); });
-  }
-
-  /* ---------- Marquees: duplicate track for seamless loop ---------- */
-  $$("[data-marquee]").forEach(function (track) {
-    var kids = Array.prototype.slice.call(track.children);
-    kids.forEach(function (k) {
-      var c = k.cloneNode(true);
-      c.setAttribute("aria-hidden", "true");
-      track.appendChild(c);
-    });
-  });
-
-  /* ---------- Timeline progress ---------- */
-  var timeline = $(".timeline");
-  if (timeline) {
-    var bar = $(".timeline__progress", timeline);
-    var items = $$("li", timeline);
-    var updateTimeline = function () {
-      var r = timeline.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-      if (bar) bar.style.setProperty("--p", p.toFixed(3));
-      items.forEach(function (item) {
-        var ir = item.getBoundingClientRect();
-        item.classList.toggle("is-active", ir.top < vh * 0.6);
-      });
-    };
-    updateTimeline();
-    window.addEventListener("scroll", updateTimeline, { passive: true });
-    window.addEventListener("resize", updateTimeline);
-  }
-
   /* ---------- Lightbox ---------- */
   var gallery = $(".gallery");
   var box = $("#lightbox");
@@ -228,7 +48,7 @@
       var a = links[index];
       img.src = a.getAttribute("href");
       img.alt = $("img", a).alt;
-      cap.textContent = (a.getAttribute("data-label") || "") + "  —  " + (index + 1) + " / " + links.length;
+      cap.textContent = ($(".exhibit__tag", a) ? $(".exhibit__tag", a).textContent : "") + "   (" + (index + 1) + " of " + links.length + ")";
     };
     links.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
