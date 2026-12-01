@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /organizers/
 
 Sitemap: https://tiger-hacks.net/sitemap.xml

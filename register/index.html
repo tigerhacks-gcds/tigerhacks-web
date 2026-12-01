@@ -276,37 +276,97 @@
   <div class="container page-hero__inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Register</li></ol></nav>
     <h1 class="display">Register</h1>
-    <p class="lead">Fill out the form to register your team for TigerHacks 2026.</p>
+    <p class="lead">Sign your team up for TigerHacks 2026. One form per team.</p>
   </div>
 </section>
 <section class="section section--tight"><div class="container register-grid">
   <aside class="register-aside">
+    <div class="note-card">
+      <p class="stamp">Not binding</p>
+      <p>Signing up just tells us you're planning to come. If plans change, or you'd rather not use the form, email us at <a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a>.</p>
+    </div>
     <div class="checklist">
       <h2>Before you register</h2>
       <ul style="display:grid;gap:14px">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Read the <a href="../rules/">competition rules</a>.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Bring one laptop per team.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Choose your language: C++, Java, or Python.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Practice with <a href="../problems/">past problem sets</a>.</span></li>
       </ul>
     </div>
     <div class="checklist">
       <h2>Details</h2>
       <ul style="display:grid;gap:14px">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Date: TBD</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Date: to be announced</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>257 Stanwich Road, Greenwich, CT 06830</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Arrival 1:00 PM · Awards 5:25 PM</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Questions? Email <a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a></span></li>
       </ul>
     </div>
-    <a class="btn btn--ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfBUruucfd9hogd6Vzv8FUIu6RRnWyj11ds0wbiDrE7YtBXAw/viewform" target="_blank" rel="noopener"><span>Open form in a new tab</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   </aside>
-  <div class="form-frame">
-    <div class="form-frame__bar"><span class="form-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>TigerHacks registration</span></div>
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfBUruucfd9hogd6Vzv8FUIu6RRnWyj11ds0wbiDrE7YtBXAw/viewform?embedded=true" title="TigerHacks Registration" loading="lazy">Loading…</iframe>
+
+  <div class="signup">
+    <form id="signup-form" class="signup-form" novalidate>
+      <fieldset>
+        <legend>School and team</legend>
+        <div class="field-row">
+          <label class="field"><span>School <b aria-hidden="true">*</b></span><input name="school" required maxlength="200" autocomplete="organization"></label>
+          <label class="field"><span>Team name <b aria-hidden="true">*</b></span><input name="team" required maxlength="200"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Chaperone</legend>
+        <p class="hint">The adult coming with your team. We'll use this to send updates.</p>
+        <div class="field-row field-row--3" data-chaperone="0">
+          <label class="field"><span>Name <b aria-hidden="true">*</b></span><input name="c_name" required maxlength="200" autocomplete="name"></label>
+          <label class="field"><span>Email <b aria-hidden="true">*</b></span><input name="c_email" type="email" required maxlength="200" autocomplete="email"></label>
+          <label class="field"><span>Phone <b aria-hidden="true">*</b></span><input name="c_phone" type="tel" required maxlength="40" autocomplete="tel"></label>
+        </div>
+        <div class="field-row field-row--3" data-chaperone="1" hidden>
+          <label class="field"><span>Second chaperone name</span><input name="c_name" maxlength="200"></label>
+          <label class="field"><span>Email</span><input name="c_email" type="email" maxlength="200"></label>
+          <label class="field"><span>Phone</span><input name="c_phone" type="tel" maxlength="40"></label>
+        </div>
+        <button class="text-btn" type="button" id="add-chaperone">+ Add a second chaperone</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Students</legend>
+        <p class="hint">Everyone on the team. Phone is optional for students.</p>
+        <ol class="students" id="students"></ol>
+        <button class="text-btn" type="button" id="add-student">+ Add a student</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lunch and anything else</legend>
+        <label class="field"><span>Dietary restrictions or allergies</span><textarea name="dietary" rows="3" maxlength="1000" placeholder="Leave blank if none"></textarea></label>
+        <label class="field"><span>Anything else we should know?</span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+      </fieldset>
+
+      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="signup-submit">
+        <button class="btn btn--primary" type="submit" id="submit-btn">Sign up my team</button>
+        <p class="hint">Not binding. Questions? <a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a></p>
+      </div>
+    </form>
+
+    <div class="signup-done" id="signup-done" hidden tabindex="-1">
+      <p class="stamp">Received</p>
+      <h2 class="display">You're on the list.</h2>
+      <p id="done-summary"></p>
+      <p>This isn't binding. If anything changes, email <a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a>.</p>
+      <button class="btn btn--ghost" type="button" id="signup-again">Register another team</button>
+    </div>
+
+    <div class="signup-closed" id="signup-closed" hidden>
+      <p class="stamp">Not open yet</p>
+      <p>Online sign-up isn't open yet. Email <a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a> and we'll add your team.</p>
+    </div>
   </div>
 </div></section>
 </main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -342,10 +402,12 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year-now>2026</span> TigerHacks · Greenwich Country Day School</span>
-      <span>Student-run computer science competition · Greenwich, CT</span>
+      <span>Student-run computer science competition · Greenwich, CT · <a href="../organizers/">Organizer login</a></span>
     </div>
   </div>
 </footer>
+<script src="../assets/js/signup-config.js"></script>
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/signup.js" defer></script>
 </body>
 </html>
