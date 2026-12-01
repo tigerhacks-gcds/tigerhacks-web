@@ -16,7 +16,7 @@ register/index.html   Registration (embedded Google Form)
 pset2023/24/25.pdf    Problem sets (kept at the old URLs)
 assets/css/style.css  All styles
 assets/js/main.js     All interactions (no dependencies)
-assets/fonts/         Self-hosted Inter, Playfair Display, JetBrains Mono (SIL OFL)
+assets/fonts/         Self-hosted Anton, Courier Prime, Public Sans (SIL OFL)
 assets/img/           Logo, social share image, optimized photos
 CNAME                 tiger-hacks.net custom domain
 sitemap.xml, robots.txt, site.webmanifest, .nojekyll
