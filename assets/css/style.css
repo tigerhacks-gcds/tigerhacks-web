@@ -583,3 +583,4 @@ a.crew-card:hover { transform: rotate(0) translateY(-3px); }
 .crew-card__role { display: block; font: 400 12px var(--type); color: var(--ink-3); margin-top: 3px; }
 @media (min-width: 960px) { .crew { grid-template-columns: repeat(4, minmax(0, 190px)); } }
 @media (max-width: 640px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crew-head--first { margin-top: 0; }
