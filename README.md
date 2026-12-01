@@ -35,7 +35,7 @@ After a big change, submit `https://tiger-hacks.net/sitemap.xml` in [Google Sear
 
 | Change | Where |
 | --- | --- |
-| **2026 date** | Search all pages for `TBD` / `To be announced`, plus the "When is TigerHacks 2026?" FAQ in `index.html` (two places: the visible answer and the FAQ JSON-LD in `<head>`). |
+| **Competition date** | Currently Saturday, January 23, 2027. Search all pages for `January 23`, including the "When is TigerHacks 2026?" FAQ in `index.html` (two places: the visible answer and the FAQ JSON-LD in `<head>`). |
 | **New registration form** | Search for `docs.google.com/forms` in `register/index.html` (iframe and "Open form in a new tab" button). |
 | Team members | `team/index.html`, the "Led together" section in `index.html`, and the `Person` entries in every page's JSON-LD. |
 | Team photos | `assets/img/team/mary-chickering.jpg`, `oliver-servedio.jpg`, `oliver-davis.jpg` (square, at least 1200×1200 is best). Keep these file names: they include each person's name, which helps the photos rank in Google Images. |
