@@ -566,3 +566,20 @@ details[open] > summary .plus::before { content: "\2212"; }
   .signup { order: 1; }
   .checklist { order: 2; }
 }
+
+/* Team members under the leads */
+.crew-head { font: 700 14px var(--type); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 44px 0 16px; }
+.crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; }
+.crew-card {
+  display: block; text-decoration: none; background: #fff; padding: 8px 8px 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 5px 14px rgba(40,30,10,.12);
+  transition: transform .2s;
+}
+.crew-card:nth-child(odd) { transform: rotate(-1.2deg); }
+.crew-card:nth-child(even) { transform: rotate(1deg); }
+a.crew-card:hover { transform: rotate(0) translateY(-3px); }
+.crew-card img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(.15); }
+.crew-card__name { display: block; font: 400 19px/1.1 var(--head); text-transform: uppercase; margin-top: 8px; }
+.crew-card__role { display: block; font: 400 12px var(--type); color: var(--ink-3); margin-top: 3px; }
+@media (min-width: 960px) { .crew { grid-template-columns: repeat(4, minmax(0, 190px)); } }
+@media (max-width: 640px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
