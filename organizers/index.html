@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizers | TigerHacks</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="TigerHacks, Greenwich Country Day School">
+<meta name="theme-color" content="#f3efe6">
+<meta property="og:site_name" content="TigerHacks">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/courier-prime.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-solid">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="TigerHacks home">
+      <span class="brand__mark"><img src="../assets/img/tiger-192.png" alt="" width="32" height="32"></span>
+      <span class="brand__name">TigerHacks</span>
+      <span class="brand__year">2026</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list"><li><a class="nav__link" href="../">Home</a></li><li><a class="nav__link" href="../problems/">Past Problems</a></li><li><a class="nav__link" href="../results/">Results</a></li><li><a class="nav__link" href="../rules/">Rules</a></li><li><a class="nav__link" href="../team/">The Team</a></li></ul>
+    </nav>
+    <a class="btn btn--primary btn--sm header-cta" href="../register/">Register</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul class="mobile-menu__list"><li><a class="mobile-menu__link" href="../"><small>01</small>Home</a></li><li><a class="mobile-menu__link" href="../problems/"><small>02</small>Past Problems</a></li><li><a class="mobile-menu__link" href="../results/"><small>03</small>Results</a></li><li><a class="mobile-menu__link" href="../rules/"><small>04</small>Rules</a></li><li><a class="mobile-menu__link" href="../team/"><small>05</small>The Team</a></li><li><a class="mobile-menu__link" href="../register/"><small>06</small>Register</a></li></ul>
+  <div class="mobile-menu__foot">
+    <span>TigerHacks 2026 · Greenwich Country Day School</span>
+    <span>257 Stanwich Road, Greenwich, CT 06830</span>
+  </div>
+</div>
+<main id="main">
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li>Organizers</li></ol></nav>
+    <h1 class="display">Organizers</h1>
+    <p class="lead">Who's signed up. Organizers only.</p>
+  </div>
+</section>
+<section class="section section--tight"><div class="container">
+  <form class="login-card" id="login-form">
+    <p class="stamp">Restricted</p>
+    <label class="field"><span>Organizer password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="form-error" id="login-error" role="alert" hidden></p>
+    <button class="btn btn--primary" type="submit" id="login-btn">Log in</button>
+  </form>
+
+  <div class="roster-view" id="roster" hidden>
+    <div class="roster-bar">
+      <p class="roster-count" id="roster-count"></p>
+      <div class="roster-actions">
+        <label class="search"><span class="sr-only">Search sign-ups</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="roster-search" type="search" placeholder="Search school, team, names…" autocomplete="off"></label>
+        <button class="btn btn--primary btn--sm" type="button" id="csv-btn">Download CSV</button>
+        <a class="btn btn--ghost btn--sm" id="sheet-link" href="#" target="_blank" rel="noopener" hidden>Open Google Sheet</a>
+        <button class="btn btn--ghost btn--sm" type="button" id="refresh-btn">Refresh</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="logout-btn">Log out</button>
+      </div>
+    </div>
+    <div class="teams" id="teams"></div>
+    <p class="no-match" id="roster-empty" hidden>No sign-ups yet.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../" aria-label="TigerHacks home">
+          <span class="brand__mark"><img src="../assets/img/tiger-192.png" alt="" width="30" height="30" loading="lazy"></span>
+          <span class="brand__name">TigerHacks</span>
+        </a>
+        <p>A coding competition for high schoolers, run by high schoolers. Led by Mary Chickering, Oliver Servedio, and Oliver Davis at Greenwich Country Day School in Greenwich, Connecticut.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Competition</h4>
+        <ul>
+          <li><a href="../register/">Register</a></li>
+          <li><a href="../rules/">Rules</a></li>
+          <li><a href="../#schedule">Schedule</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Archive</h4>
+        <ul>
+          <li><a href="../problems/">Past problems</a></li>
+          <li><a href="../results/">Results</a></li>
+          <li><a href="../team/">The Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Location</h4>
+        <address>Greenwich Country Day School<br>257 Stanwich Road<br>Greenwich, CT 06830</address>
+        <p style="margin-top:14px"><a href="mailto:tigerhacks@gcds.net">tigerhacks@gcds.net</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year-now>2026</span> TigerHacks · Greenwich Country Day School</span>
+      <span>Student-run computer science competition · Greenwich, CT · <a href="../organizers/">Organizer login</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/signup-config.js"></script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/organizers.js" defer></script>
+</body>
+</html>
