@@ -4,7 +4,7 @@
   var form = document.getElementById("signup-form");
   if (!form) return;
   var URL = window.TH_SIGNUP_URL || "";
-  var MAX = 6, START = 3;
+  var MAX = 4, START = 3;
   var list = document.getElementById("students");
   var addBtn = document.getElementById("add-student");
   var errBox = document.getElementById("form-error");

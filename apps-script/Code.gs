@@ -15,7 +15,8 @@
  */
 
 var SHEET_ID = '1WbbH04fCy-WZOUj5k8cq1gdiEoRc96yr4x5kO-UlbnE';
-var MAX_STUDENTS = 6;
+var MAX_STUDENTS = 6;   // student column groups in the sheet (left at 6 so old rows line up)
+var MAX_TEAM_SIZE = 4;  // most students allowed on one team
 var MAIN_TAB = 'Registrations';
 var BACKUP_TAB = 'Backup (do not edit)';
 
@@ -90,10 +91,11 @@ function register_(d) {
   if (!c1n || !isEmail_(c1e) || !c1p) return json_({ ok: false, error: 'Please fill in the chaperone\'s name, email and phone.' });
   if (c2e && !isEmail_(c2e)) return json_({ ok: false, error: 'The second chaperone\'s email doesn\'t look right.' });
 
-  var students = (d.students || []).slice(0, MAX_STUDENTS).map(function (s) {
+  var students = (d.students || []).map(function (s) {
     return { name: clean_(s.name), grade: clean_(s.grade, 10), email: clean_(s.email), phone: clean_(s.phone, 40) };
   }).filter(function (s) { return s.name || s.email || s.phone; });
   if (!students.length) return json_({ ok: false, error: 'Please add at least one student.' });
+  if (students.length > MAX_TEAM_SIZE) return json_({ ok: false, error: 'Teams can have at most ' + MAX_TEAM_SIZE + ' students. Register a second team for the rest.' });
   for (var i = 0; i < students.length; i++) {
     var s = students[i];
     if (!s.name || !s.grade || !isEmail_(s.email)) {

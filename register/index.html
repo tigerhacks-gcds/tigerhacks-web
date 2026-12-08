@@ -276,7 +276,7 @@
   <div class="container page-hero__inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Register</li></ol></nav>
     <h1 class="display">Register</h1>
-    <p class="lead">Sign your team up for TigerHacks 2026. One form per team.</p>
+    <p class="lead">Sign your team up for TigerHacks 2026. One form per team, up to 4 students.</p>
   </div>
 </section>
 <section class="section section--tight"><div class="container register-grid">
@@ -289,7 +289,7 @@
       <h2>Before you register</h2>
       <ul style="display:grid;gap:14px">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Read the <a href="../rules/">competition rules</a>.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Bring one laptop per team.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Teams are up to 4 students, with one laptop per team.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>Practice with <a href="../problems/">past problem sets</a>.</span></li>
       </ul>
     </div>
@@ -304,6 +304,10 @@
   </aside>
 
   <div class="signup">
+    <div class="register-note" role="note">
+      <p class="register-note__title">You're registering one team at a time</p>
+      <p>Registration is by team, not by school. If your school is bringing more than one team, fill out this form once for each team. Each team can have up to 4 students.</p>
+    </div>
     <form id="signup-form" class="signup-form" novalidate>
       <fieldset>
         <legend>School and team</legend>
@@ -331,7 +335,7 @@
 
       <fieldset>
         <legend>Students</legend>
-        <p class="hint">Everyone on the team. Phone is optional for students.</p>
+        <p class="hint">Up to 4 students per team. Phone is optional for students.</p>
         <ol class="students" id="students"></ol>
         <button class="text-btn" type="button" id="add-student">+ Add a student</button>
       </fieldset>

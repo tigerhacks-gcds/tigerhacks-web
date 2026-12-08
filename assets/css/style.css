@@ -501,6 +501,9 @@ details[open] > summary .plus::before { content: "\2212"; }
 .note-card a, .signup a { text-underline-offset: 3px; }
 
 .signup { background: var(--card); border: 2px solid var(--ink); padding: clamp(20px, 3vw, 34px); }
+.register-note { border-left: 4px solid var(--red); background: var(--manila); padding: 14px 18px; margin: 0 0 28px; }
+.register-note p { margin: 0; font-size: 15px; }
+.register-note .register-note__title { font: 400 22px/1.1 var(--head); text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
 .signup-form fieldset { border: 0; margin: 0 0 30px; padding: 0 0 26px; border-bottom: 1px solid var(--line); min-width: 0; }
 .signup-form legend { font: 400 28px/1 var(--head); text-transform: uppercase; padding: 0; margin-bottom: 14px; }
 .hint { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
